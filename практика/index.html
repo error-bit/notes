@@ -39,96 +39,82 @@
         
 <!-- Панель статистики -->
 
+
 <section id="statsPanel" class="stats-panel" hidden>
-
-    <h2>Статистика задач</h2>
-    <p class="stats-description">
-        Текущая информация о твоих задачах
-    </p>
-
-    <!-- Основные показатели -->
+    <h2>Статистика</h2>
+    <p class="stats-description">Твои результаты и прогресс</p>
 
     <div class="stats-grid">
-
         <div class="stat-card">
-            <h3 id="statsTotal">0</h3>
-            <p>Всего задач</p>
+            <span>Всего задач</span>
+            <strong id="statsTotal">0</strong>
         </div>
-
         <div class="stat-card">
-            <h3 id="statsDone">0</h3>
-            <p>Выполнено</p>
-        </div>
-
-        <div class="stat-card">
-            <h3 id="statsRemaining">0</h3>
-            <p>Осталось</p>
-        </div>
-
-        <div class="stat-card">
-            <h3 id="statsPercent">0%</h3>
-            <p>Прогресс</p>
-        </div>
-
-    </div>
-
-    <!-- Полоса прогресса -->
-
-    <div class="progress-section">
-        <p>Общий прогресс</p>
-
-        <div class="progress-track">
-            <div id="progressBar" class="progress-bar"></div>
+            <span>Выполнено</span>
+            <strong id="statsDone">0</strong>
         </div>
     </div>
 
-    <!-- Важность -->
-
-    <div class="statistics-section">
-
-        <h3>Задачи по важности</h3>
-
-        <div class="stat-row">
-            <span>Высокая</span>
-            <strong id="importanceHigh">0</strong>
+    <div class="chart-card">
+        <h3>Общий прогресс</h3>
+        <div class="progress-chart">
+            <div class="progress-circle" id="progressCircle">
+                <div class="progress-circle-inner">
+                    <strong id="statsPercent">0%</strong>
+                    <span>выполнено</span>
+                </div>
+            </div>
         </div>
-
-        <div class="stat-row">
-            <span>Средняя</span>
-            <strong id="importanceMedium">0</strong>
-        </div>
-
-        <div class="stat-row">
-            <span>Низкая</span>
-            <strong id="importanceLow">0</strong>
-        </div>
-
     </div>
 
-    <!-- Сложность -->
+    <div class="chart-card">
+        <h3>Важность задач</h3>
+        <div class="donut-layout">
+            <div class="donut-chart" id="importanceChart">
+                <div class="donut-hole">
+                    <strong id="importanceTotal">0</strong>
+                    <span>задач</span>
+                </div>
+            </div>
 
-    <div class="statistics-section">
-
-        <h3>Задачи по сложности</h3>
-
-        <div class="stat-row">
-            <span>Сложные</span>
-            <strong id="difficultyHard">0</strong>
+            <div class="chart-legend">
+                <div><i class="dot red"></i> Высокая <b id="importanceHigh">0</b></div>
+                <div><i class="dot orange"></i> Средняя <b id="importanceMedium">0</b></div>
+                <div><i class="dot green"></i> Низкая <b id="importanceLow">0</b></div>
+            </div>
         </div>
-
-        <div class="stat-row">
-            <span>Средние</span>
-            <strong id="difficultyMedium">0</strong>
-        </div>
-
-        <div class="stat-row">
-            <span>Лёгкие</span>
-            <strong id="difficultyEasy">0</strong>
-        </div>
-
     </div>
 
+    <div class="chart-card">
+        <h3>Сложность задач</h3>
+        <div class="bar-chart">
+            <div class="bar-item">
+                <span>Лёгкие</span>
+                <div class="bar-track">
+                    <div class="bar-fill green-bar" id="easyBar"></div>
+                </div>
+                <b id="difficultyEasy">0</b>
+            </div>
+
+            <div class="bar-item">
+                <span>Средние</span>
+                <div class="bar-track">
+                    <div class="bar-fill orange-bar" id="mediumBar"></div>
+                </div>
+                <b id="difficultyMedium">0</b>
+            </div>
+
+            <div class="bar-item">
+                <span>Сложные</span>
+                <div class="bar-track">
+                    <div class="bar-fill red-bar" id="hardBar"></div>
+                </div>
+                <b id="difficultyHard">0</b>
+            </div>
+        </div>
+    </div>
 </section>
+
 
 
 

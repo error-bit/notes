@@ -151,91 +151,97 @@ function renderTasks() {
 // Обновление статистики
 
 
+
 function updateStats() {
-
-    // Общее количество задач
-
     const total = tasks.length;
 
-    // Выполненные задачи
-
     const done = tasks.filter(task => task.completed).length;
-
-    // Невыполненные задачи
-
     const remaining = total - done;
-
-    // Процент выполнения
 
     const percent = total === 0
         ? 0
         : Math.round((done / total) * 100);
 
-
-    // Обновление основной статистики
-
+    // Общие показатели
     document.getElementById("total").textContent = total;
     document.getElementById("done").textContent = done;
     document.getElementById("remaining").textContent = remaining;
 
-
-    // Обновление подробной статистики
-
     document.getElementById("statsTotal").textContent = total;
     document.getElementById("statsDone").textContent = done;
-    document.getElementById("statsRemaining").textContent = remaining;
     document.getElementById("statsPercent").textContent = percent + "%";
 
+    // Круговой прогресс
+    const progressCircle = document.getElementById("progressCircle");
 
-    // Полоса прогресса
+    progressCircle.style.background = `
+        conic-gradient(
+            #22c55e ${percent * 3.6}deg,
+            #eeeeee ${percent * 3.6}deg
+        )
+    `;
 
-    document.getElementById("progressBar").style.width = percent + "%";
-
-
-    // Подсчёт важности
-
-    const highImportance = tasks.filter(
+    // Важность задач
+    const high = tasks.filter(
         task => task.importance === "Высокая"
     ).length;
 
-    const mediumImportance = tasks.filter(
+    const medium = tasks.filter(
         task => task.importance === "Средняя"
     ).length;
 
-    const lowImportance = tasks.filter(
+    const low = tasks.filter(
         task => task.importance === "Низкая"
     ).length;
 
+    document.getElementById("importanceHigh").textContent = high;
+    document.getElementById("importanceMedium").textContent = medium;
+    document.getElementById("importanceLow").textContent = low;
+    document.getElementById("importanceTotal").textContent = total;
 
-    // Вывод важности
+    // Кольцевая диаграмма
+    const highPercent = total ? high / total * 100 : 0;
+    const mediumPercent = total ? medium / total * 100 : 0;
+    const lowPercent = total ? low / total * 100 : 0;
 
-    document.getElementById("importanceHigh").textContent = highImportance;
-    document.getElementById("importanceMedium").textContent = mediumImportance;
-    document.getElementById("importanceLow").textContent = lowImportance;
+    const importanceChart = document.getElementById("importanceChart");
 
+    importanceChart.style.background = total === 0
+        ? "#eeeeee"
+        : `conic-gradient(
+            #ef4444 0% ${highPercent}%,
+            #f59e0b ${highPercent}% ${highPercent + mediumPercent}%,
+            #22c55e ${highPercent + mediumPercent}% 100%
+        )`;
 
-    // Подсчёт сложности
-
-    const hardDifficulty = tasks.filter(
-        task => task.difficulty === "Сложная"
+    // Сложность задач
+    const easy = tasks.filter(
+        task => task.difficulty === "Лёгкая"
     ).length;
 
     const mediumDifficulty = tasks.filter(
         task => task.difficulty === "Средняя"
     ).length;
 
-    const easyDifficulty = tasks.filter(
-        task => task.difficulty === "Лёгкая"
+    const hard = tasks.filter(
+        task => task.difficulty === "Сложная"
     ).length;
 
-
-    // Вывод сложности
-
-    document.getElementById("difficultyHard").textContent = hardDifficulty;
+    document.getElementById("difficultyEasy").textContent = easy;
     document.getElementById("difficultyMedium").textContent = mediumDifficulty;
-    document.getElementById("difficultyEasy").textContent = easyDifficulty;
+    document.getElementById("difficultyHard").textContent = hard;
 
+    // Длина цветных полос
+    document.getElementById("easyBar").style.width =
+        (total ? easy / total * 100 : 0) + "%";
+
+    document.getElementById("mediumBar").style.width =
+        (total ? mediumDifficulty / total * 100 : 0) + "%";
+
+    document.getElementById("hardBar").style.width =
+        (total ? hard / total * 100 : 0) + "%";
 }
+
 
 
 // Первоначальное отображение

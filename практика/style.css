@@ -375,3 +375,224 @@ button:hover {
         width: 100%;
     }
 }
+
+/* Панель статистики */
+.stats-panel {
+    margin-top: 25px;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+}
+
+.stats-panel h2 {
+    margin-bottom: 5px;
+}
+
+.stats-description {
+    color: #888;
+    margin-bottom: 25px;
+}
+
+/* Карточки */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.stat-card {
+    padding: 20px;
+    border-radius: 14px;
+    background: #f7f7ff;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.stat-card span {
+    color: #777;
+    font-size: 14px;
+}
+
+.stat-card strong {
+    font-size: 30px;
+    color: #6c63ff;
+}
+
+/* Блоки диаграмм */
+.chart-card {
+    background: #fafafa;
+    border-radius: 16px;
+    padding: 22px;
+    margin-top: 18px;
+}
+
+.chart-card h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+/* Круговой прогресс */
+.progress-chart {
+    display: flex;
+    justify-content: center;
+    padding: 10px;
+}
+
+.progress-circle {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: conic-gradient(
+        #22c55e 0deg,
+        #22c55e 0deg,
+        #eeeeee 0deg
+    );
+    transition: background 0.4s ease;
+}
+
+.progress-circle-inner {
+    width: 130px;
+    height: 130px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.progress-circle-inner strong {
+    font-size: 30px;
+    color: #22c55e;
+}
+
+.progress-circle-inner span {
+    color: #888;
+    font-size: 12px;
+}
+
+/* Кольцевая диаграмма важности */
+.donut-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.donut-chart {
+    width: 165px;
+    height: 165px;
+    border-radius: 50%;
+    background: #eeeeee;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.4s ease;
+}
+
+.donut-hole {
+    width: 105px;
+    height: 105px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.donut-hole strong {
+    font-size: 25px;
+}
+
+.donut-hole span {
+    font-size: 12px;
+    color: #888;
+}
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.chart-legend div {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+}
+
+.chart-legend b {
+    margin-left: auto;
+}
+
+.dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.red { background: #ef4444; }
+.orange { background: #f59e0b; }
+.green { background: #22c55e; }
+
+/* Полосы сложности */
+.bar-chart {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.bar-item {
+    display: grid;
+    grid-template-columns: 75px 1fr 25px;
+    align-items: center;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.bar-track {
+    height: 12px;
+    background: #eeeeee;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.green-bar { background: #22c55e; }
+.orange-bar { background: #f59e0b; }
+.red-bar { background: #ef4444; }
+
+@media (max-width: 500px) {
+    .stats-panel {
+        padding: 15px;
+    }
+
+    .donut-layout {
+        gap: 20px;
+    }
+
+    .donut-chart {
+        width: 140px;
+        height: 140px;
+    }
+
+    .donut-hole {
+        width: 90px;
+        height: 90px;
+    }
+}
