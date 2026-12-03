@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Мои задачи</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- Боковое меню -->
+
+    <aside class="sidebar">
+
+        <h2 class="logo">MyTasks</h2>
+
+        <button id="statsButton" class="sidebar-button">
+            📊 Статистика
+        </button>
+
+    </aside>
+
+
+    <!-- Основная часть -->
+
+    <main class="container">
+
+        <h1>Мои задачи</h1>
+        <p class="subtitle">Планируй свой день и достигай целей</p>
+
+
+        
+<!-- Панель статистики -->
+
+<section id="statsPanel" class="stats-panel" hidden>
+
+    <h2>Статистика задач</h2>
+    <p class="stats-description">
+        Текущая информация о твоих задачах
+    </p>
+
+    <!-- Основные показатели -->
+
+    <div class="stats-grid">
+
+        <div class="stat-card">
+            <h3 id="statsTotal">0</h3>
+            <p>Всего задач</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="statsDone">0</h3>
+            <p>Выполнено</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="statsRemaining">0</h3>
+            <p>Осталось</p>
+        </div>
+
+        <div class="stat-card">
+            <h3 id="statsPercent">0%</h3>
+            <p>Прогресс</p>
+        </div>
+
+    </div>
+
+    <!-- Полоса прогресса -->
+
+    <div class="progress-section">
+        <p>Общий прогресс</p>
+
+        <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+    </div>
+
+    <!-- Важность -->
+
+    <div class="statistics-section">
+
+        <h3>Задачи по важности</h3>
+
+        <div class="stat-row">
+            <span>Высокая</span>
+            <strong id="importanceHigh">0</strong>
+        </div>
+
+        <div class="stat-row">
+            <span>Средняя</span>
+            <strong id="importanceMedium">0</strong>
+        </div>
+
+        <div class="stat-row">
+            <span>Низкая</span>
+            <strong id="importanceLow">0</strong>
+        </div>
+
+    </div>
+
+    <!-- Сложность -->
+
+    <div class="statistics-section">
+
+        <h3>Задачи по сложности</h3>
+
+        <div class="stat-row">
+            <span>Сложные</span>
+            <strong id="difficultyHard">0</strong>
+        </div>
+
+        <div class="stat-row">
+            <span>Средние</span>
+            <strong id="difficultyMedium">0</strong>
+        </div>
+
+        <div class="stat-row">
+            <span>Лёгкие</span>
+            <strong id="difficultyEasy">0</strong>
+        </div>
+
+    </div>
+
+</section>
+
+
+
+        <!-- Статистика над списком -->
+
+        <div class="stats">
+
+            <div class="stat">
+                <h2 id="total">0</h2>
+                <p>Всего задач</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="done">0</h2>
+                <p>Выполнено</p>
+            </div>
+
+            <div class="stat">
+                <h2 id="remaining">0</h2>
+                <p>Осталось</p>
+            </div>
+
+        </div>
+
+
+        <!-- Добавление задачи -->
+
+        <div class="add-task">
+
+            <input
+                type="text"
+                id="taskInput"
+                placeholder="Введите название задачи..."
+            >
+
+            <select id="importance">
+                <option value="Низкая">Низкая важность</option>
+                <option value="Средняя" selected>Средняя важность</option>
+                <option value="Высокая">Высокая важность</option>
+            </select>
+
+            <select id="difficulty">
+                <option value="Лёгкая">Лёгкая сложность</option>
+                <option value="Средняя" selected>Средняя сложность</option>
+                <option value="Сложная">Сложная сложность</option>
+            </select>
+
+            <button onclick="addTask()">+ Добавить задачу</button>
+
+        </div>
+
+
+        <!-- Список задач -->
+
+        <div class="list-header">
+            <h2>Список задач</h2>
+        </div>
+
+        <div class="task-list" id="taskList"></div>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
