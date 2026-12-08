@@ -1,185 +1,97 @@
 
 <!DOCTYPE html>
 <html lang="ru">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Мои задачи</title>
-
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MyTasks — планировщик задач</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-
 <div class="app-layout">
-
-    <!-- Боковое меню -->
-
-    <aside class="sidebar">
-
-        <h2 class="logo">MyTasks</h2>
-
-        <button id="statsButton" class="sidebar-button">
-            📊 Статистика
-        </button>
-
-    </aside>
-
-
-    <!-- Основная часть -->
-
-    <main class="container">
-
-        <h1>Мои задачи</h1>
-        <p class="subtitle">Планируй свой день и достигай целей</p>
-
-
-        
-<!-- Панель статистики -->
-
-
-<section id="statsPanel" class="stats-panel" hidden>
-    <h2>Статистика</h2>
-    <p class="stats-description">Твои результаты и прогресс</p>
-
-    <div class="stats-grid">
-        <div class="stat-card">
-            <span>Всего задач</span>
-            <strong id="statsTotal">0</strong>
-        </div>
-        <div class="stat-card">
-            <span>Выполнено</span>
-            <strong id="statsDone">0</strong>
-        </div>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-mark"></span><span>MyTasks</span><small>v2.0</small></div>
+    <nav class="navigation">
+      <button class="nav-button active" id="tasksButton"><span>☷</span> Мои задачи <i></i></button>
+      <button class="nav-button" id="statsButton"><span>▥</span> Статистика <i></i></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <span class="eyebrow">ФОКУС ДНЯ</span>
+      <p id="focusText">Планируй задачи и двигайся к своим целям.</p>
     </div>
+  </aside>
 
-    <div class="chart-card">
-        <h3>Общий прогресс</h3>
-        <div class="progress-chart">
-            <div class="progress-circle" id="progressCircle">
-                <div class="progress-circle-inner">
-                    <strong id="statsPercent">0%</strong>
-                    <span>выполнено</span>
-                </div>
-            </div>
+  <main class="main-content">
+    <header class="page-header">
+      <div>
+        <h1 id="pageTitle">Мои задачи</h1>
+        <p id="pageSubtitle">Планируй свой день и достигай целей</p>
+      </div>
+      <time id="todayDate"></time>
+    </header>
+
+    <section class="summary-grid" aria-label="Сводка задач">
+      <article class="summary-card"><span>ВСЕГО ЗАДАЧ</span><strong id="total">0</strong></article>
+      <article class="summary-card"><span>ВЫПОЛНЕНО</span><strong class="mint" id="done">0</strong></article>
+      <article class="summary-card"><span>ОСТАЛОСЬ</span><strong class="coral" id="remaining">0</strong></article>
+    </section>
+
+    <section id="tasksView">
+      <form class="add-task" id="taskForm">
+        <label class="field task-name"><span>Название задачи</span><input type="text" id="taskInput" placeholder="Введите название задачи..." autocomplete="off"></label>
+        <label class="field"><span>Важность</span><select id="importance"><option value="Низкая">Низкая</option><option value="Средняя" selected>Средняя</option><option value="Высокая">Высокая</option></select></label>
+        <label class="field"><span>Сложность</span><select id="difficulty"><option value="Лёгкая">Лёгкая</option><option value="Средняя" selected>Средняя</option><option value="Сложная">Сложная</option></select></label>
+        <button class="add-button" type="submit"><span>＋</span> Добавить задачу</button>
+      </form>
+
+      <div class="list-header">
+        <h2>Список задач</h2>
+        <div class="filters" role="group" aria-label="Фильтр задач">
+          <button class="filter-button active" data-filter="all">Все</button>
+          <button class="filter-button" data-filter="active">Активные</button>
+          <button class="filter-button" data-filter="completed">Выполненные</button>
         </div>
-    </div>
+      </div>
+      <div class="task-list" id="taskList"></div>
+    </section>
 
-    <div class="chart-card">
-        <h3>Важность задач</h3>
-        <div class="donut-layout">
-            <div class="donut-chart" id="importanceChart">
-                <div class="donut-hole">
-                    <strong id="importanceTotal">0</strong>
-                    <span>задач</span>
-                </div>
+    <section id="statsView" hidden>
+      <div class="analytics-grid">
+        <article class="chart-card progress-card">
+          <div class="chart-heading"><h2>Общий прогресс</h2><span id="progressFraction">0 / 0</span></div>
+          <div class="progress-content">
+            <div class="progress-ring" id="progressCircle"><div class="ring-center"><strong id="statsPercent">0%</strong><span>выполнено</span></div></div>
+            <div class="progress-notes">
+              <div><i class="legend-line mint-bg"></i><span>Завершено</span><b id="statsDone">0 задач</b></div>
+              <div><i class="legend-line muted-bg"></i><span>В работе</span><b id="statsRemaining">0 задач</b></div>
             </div>
+          </div>
+        </article>
 
+        <article class="chart-card importance-card">
+          <div class="chart-heading"><h2>Важность задач</h2><span id="importanceCaption">0 задач</span></div>
+          <div class="donut-content">
+            <div class="donut-chart" id="importanceChart"><div class="donut-center"><strong id="importanceTotal">0</strong><span>задач</span></div></div>
             <div class="chart-legend">
-                <div><i class="dot red"></i> Высокая <b id="importanceHigh">0</b></div>
-                <div><i class="dot orange"></i> Средняя <b id="importanceMedium">0</b></div>
-                <div><i class="dot green"></i> Низкая <b id="importanceLow">0</b></div>
+              <div><i class="legend-line coral-bg"></i><span>Высокая</span><b id="importanceHigh">0</b></div>
+              <div><i class="legend-line yellow-bg"></i><span>Средняя</span><b id="importanceMedium">0</b></div>
+              <div><i class="legend-line mint-bg"></i><span>Низкая</span><b id="importanceLow">0</b></div>
             </div>
-        </div>
-    </div>
+          </div>
+        </article>
 
-    <div class="chart-card">
-        <h3>Сложность задач</h3>
-        <div class="bar-chart">
-            <div class="bar-item">
-                <span>Лёгкие</span>
-                <div class="bar-track">
-                    <div class="bar-fill green-bar" id="easyBar"></div>
-                </div>
-                <b id="difficultyEasy">0</b>
-            </div>
-
-            <div class="bar-item">
-                <span>Средние</span>
-                <div class="bar-track">
-                    <div class="bar-fill orange-bar" id="mediumBar"></div>
-                </div>
-                <b id="difficultyMedium">0</b>
-            </div>
-
-            <div class="bar-item">
-                <span>Сложные</span>
-                <div class="bar-track">
-                    <div class="bar-fill red-bar" id="hardBar"></div>
-                </div>
-                <b id="difficultyHard">0</b>
-            </div>
-        </div>
-    </div>
-</section>
-
-
-
-
-        <!-- Статистика над списком -->
-
-        <div class="stats">
-
-            <div class="stat">
-                <h2 id="total">0</h2>
-                <p>Всего задач</p>
-            </div>
-
-            <div class="stat">
-                <h2 id="done">0</h2>
-                <p>Выполнено</p>
-            </div>
-
-            <div class="stat">
-                <h2 id="remaining">0</h2>
-                <p>Осталось</p>
-            </div>
-
-        </div>
-
-
-        <!-- Добавление задачи -->
-
-        <div class="add-task">
-
-            <input
-                type="text"
-                id="taskInput"
-                placeholder="Введите название задачи..."
-            >
-
-            <select id="importance">
-                <option value="Низкая">Низкая важность</option>
-                <option value="Средняя" selected>Средняя важность</option>
-                <option value="Высокая">Высокая важность</option>
-            </select>
-
-            <select id="difficulty">
-                <option value="Лёгкая">Лёгкая сложность</option>
-                <option value="Средняя" selected>Средняя сложность</option>
-                <option value="Сложная">Сложная сложность</option>
-            </select>
-
-            <button onclick="addTask()">+ Добавить задачу</button>
-
-        </div>
-
-
-        <!-- Список задач -->
-
-        <div class="list-header">
-            <h2>Список задач</h2>
-        </div>
-
-        <div class="task-list" id="taskList"></div>
-
-    </main>
-
+        <article class="chart-card difficulty-card">
+          <div class="chart-heading"><h2>Распределение по сложности</h2><span>100%</span></div>
+          <div class="difficulty-bars">
+            <div class="difficulty-item"><div><span>Лёгкая</span><b id="difficultyEasy">0</b></div><div class="bar-track"><i class="bar-fill mint-bg" id="easyBar"></i></div></div>
+            <div class="difficulty-item"><div><span>Средняя</span><b id="difficultyMedium">0</b></div><div class="bar-track"><i class="bar-fill yellow-bg" id="mediumBar"></i></div></div>
+            <div class="difficulty-item"><div><span>Сложная</span><b id="difficultyHard">0</b></div><div class="bar-track"><i class="bar-fill coral-bg" id="hardBar"></i></div></div>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
 </div>
-
 <script src="script.js"></script>
-
 </body>
 </html>

@@ -1,263 +1,215 @@
 
-let tasks = [
-    {
-        text: "Сделать дизайн сайта",
-        importance: "Высокая",
-        difficulty: "Средняя",
-        completed: false
-    },
-    {
-        text: "Изучить основы PHP",
-        importance: "Средняя",
-        difficulty: "Сложная",
-        completed: false
-    },
-    {
-        text: "Создать базу данных",
-        importance: "Высокая",
-        difficulty: "Сложная",
-        completed: false
-    },
-    {
-        text: "Посмотреть урок по JavaScript",
-        importance: "Низкая",
-        difficulty: "Лёгкая",
-        completed: true
-    }
+const defaultTasks = [
+  {text:"Сделать дизайн сайта",importance:"Высокая",difficulty:"Средняя",completed:false},
+  {text:"Изучить основы PHP",importance:"Средняя",difficulty:"Сложная",completed:false},
+  {text:"Создать базу данных",importance:"Высокая",difficulty:"Сложная",completed:false},
+  {text:"Посмотреть урок по JavaScript",importance:"Низкая",difficulty:"Лёгкая",completed:true}
 ];
 
-// Добавление задачи
+// Загружаем задачи из памяти браузера
+let tasks;
+
+try {
+  const savedTasks = localStorage.getItem("myTasks");
+  tasks = savedTasks === null ? defaultTasks : JSON.parse(savedTasks);
+
+  if (!Array.isArray(tasks)) {
+    tasks = defaultTasks;
+  }
+} catch (error) {
+  tasks = defaultTasks;
+}
+
+function saveTasks() {
+  localStorage.setItem("myTasks", JSON.stringify(tasks));
+}
+
+let currentFilter = "all";
+const $ = id => document.getElementById(id);
+
+$("todayDate").textContent = new Intl.DateTimeFormat("ru-RU", {
+  day:"2-digit", month:"2-digit", year:"numeric"
+}).format(new Date());
+
+$("taskForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const text = $("taskInput").value.trim();
+  if (!text) {
+    $("taskInput").focus();
+    $("taskInput").setCustomValidity("Введите название задачи");
+    $("taskInput").reportValidity();
+    $("taskInput").setCustomValidity("");
+    return;
+  }
+  tasks.push({
+    text,
+    importance:$("importance").value,
+    difficulty:$("difficulty").value,
+    completed:false
+  });
+  $("taskInput").value = "";
+  renderTasks();
+});
+
+$("taskInput").addEventListener("keydown", event => {
+  if (event.key === "Enter") $("taskForm").requestSubmit();
+});
 
 function addTask() {
-
-    const input = document.getElementById("taskInput");
-
-    const importance = document.getElementById("importance").value;
-
-    const difficulty = document.getElementById("difficulty").value;
-
-    const text = input.value.trim();
-
-    if (text === "") {
-        alert("Введите название задачи!");
-        return;
-    }
-
-    tasks.push({
-        text: text,
-        importance: importance,
-        difficulty: difficulty,
-        completed: false
-    });
-
-    input.value = "";
-
-    renderTasks();
+  $("taskForm").requestSubmit();
 }
-
-// Удаление задачи
 
 function deleteTask(index) {
-
-    tasks.splice(index, 1);
-
-    renderTasks();
+  tasks.splice(index, 1);
+  renderTasks();
 }
-
-// Выполнение задачи
 
 function toggleTask(index) {
-
-    tasks[index].completed = !tasks[index].completed;
-
-    renderTasks();
+  tasks[index].completed = !tasks[index].completed;
+  renderTasks();
 }
-
-// Отображение карточек
 
 function renderTasks() {
+    saveTasks();
+  const list = $("taskList");
+  list.innerHTML = "";
 
-    const list = document.getElementById("taskList");
+  const visibleTasks = tasks
+    .map((task,index) => ({...task,index}))
+    .filter(task => currentFilter === "all" ||
+      (currentFilter === "active" && !task.completed) ||
+      (currentFilter === "completed" && task.completed));
 
-    list.innerHTML = "";
+  if (!visibleTasks.length) {
+    const empty = document.createElement("p");
+    empty.className = "empty";
+    empty.textContent = currentFilter === "all"
+      ? "Пока задач нет. Добавь первую задачу!"
+      : "В этой категории пока нет задач.";
+    list.appendChild(empty);
+  }
 
-    if (tasks.length === 0) {
+  visibleTasks.forEach(task => {
+    const card = document.createElement("article");
+    card.className = "task-card" + (task.completed ? " completed" : "");
 
-        list.innerHTML = '<p class="empty">Пока задач нет</p>';
+    const importanceClass = {
+      "Высокая":"high",
+      "Средняя":"medium",
+      "Низкая":"low"
+    }[task.importance];
 
-    }
+    const difficultyClass = {
+      "Лёгкая":"difficulty-easy",
+      "Средняя":"difficulty-medium",
+      "Сложная":"difficulty-hard"
+    }[task.difficulty];
 
-    tasks.forEach((task, index) => {
+    card.innerHTML = `
+      <span class="task-number">#${String(task.index+1).padStart(2,"0")}</span>
+      <h3></h3>
+      <div class="task-info">
+        <span class="tag ${importanceClass}">Важность: ${task.importance}</span>
+        <span class="tag ${difficultyClass}">Сложность: ${task.difficulty}</span>
+      </div>
+      <div class="task-actions">
+        <button class="complete">${task.completed ? "Вернуть" : "Выполнено"}</button>
+        <button class="delete">Удалить</button>
+      </div>`;
 
-        const card = document.createElement("div");
+    card.querySelector("h3").textContent = task.text;
+    card.querySelector(".complete").addEventListener("click", () => toggleTask(task.index));
+    card.querySelector(".delete").addEventListener("click", () => deleteTask(task.index));
 
-        card.className = "task-card";
+    list.appendChild(card);
+  });
 
-        if (task.completed) {
-            card.classList.add("completed");
-        }
-
-        const importanceClass = {
-            "Высокая": "high",
-            "Средняя": "medium",
-            "Низкая": "low"
-        }[task.importance];
-
-        card.innerHTML = `
-            <h3></h3>
-
-            <div class="task-info">
-
-                <span class="tag ${importanceClass}">
-                    Важность: ${task.importance}
-                </span>
-
-                <span class="tag medium">
-                    Сложность: ${task.difficulty}
-                </span>
-
-            </div>
-
-            <div class="task-actions">
-
-                <button class="complete">
-                    ${task.completed ? "Вернуть" : "Выполнено"}
-                </button>
-
-                <button class="delete">
-                    Удалить
-                </button>
-
-            </div>
-        `;
-
-        card.querySelector("h3").textContent = task.text;
-
-        card.querySelector(".complete").addEventListener("click", () => {
-            toggleTask(index);
-        });
-
-        card.querySelector(".delete").addEventListener("click", () => {
-            deleteTask(index);
-        });
-
-        list.appendChild(card);
-
-    });
-
-    updateStats();
+  updateStats();
 }
-
-// Обновление статистики
-
-
 
 function updateStats() {
-    const total = tasks.length;
+  const total = tasks.length;
+  const done = tasks.filter(task => task.completed).length;
+  const remaining = total - done;
+  const percent = total ? Math.round(done / total * 100) : 0;
 
-    const done = tasks.filter(task => task.completed).length;
-    const remaining = total - done;
+  $("total").textContent = total;
+  $("done").textContent = done;
+  $("remaining").textContent = remaining;
+  $("statsDone").textContent = done + (done === 1 ? " задача" : " задач");
+  $("statsRemaining").textContent = remaining + (remaining === 1 ? " задача" : " задач");
+  $("statsPercent").textContent = percent + "%";
+  $("progressFraction").textContent = `${done} / ${total}`;
 
-    const percent = total === 0
-        ? 0
-        : Math.round((done / total) * 100);
+  $("progressCircle").style.background =
+    `conic-gradient(var(--mint) ${percent*3.6}deg, #30363b ${percent*3.6}deg)`;
 
-    // Общие показатели
-    document.getElementById("total").textContent = total;
-    document.getElementById("done").textContent = done;
-    document.getElementById("remaining").textContent = remaining;
+  const high = tasks.filter(task => task.importance === "Высокая").length;
+  const medium = tasks.filter(task => task.importance === "Средняя").length;
+  const low = tasks.filter(task => task.importance === "Низкая").length;
 
-    document.getElementById("statsTotal").textContent = total;
-    document.getElementById("statsDone").textContent = done;
-    document.getElementById("statsPercent").textContent = percent + "%";
+  $("importanceHigh").textContent = high;
+  $("importanceMedium").textContent = medium;
+  $("importanceLow").textContent = low;
+  $("importanceTotal").textContent = total;
+  $("importanceCaption").textContent = total + (total === 1 ? " задача" : " задач");
 
-    // Круговой прогресс
-    const progressCircle = document.getElementById("progressCircle");
+  const highEnd = total ? high / total * 100 : 0;
+  const mediumEnd = total ? (high + medium) / total * 100 : 0;
 
-    progressCircle.style.background = `
-        conic-gradient(
-            #22c55e ${percent * 3.6}deg,
-            #eeeeee ${percent * 3.6}deg
-        )
-    `;
+  $("importanceChart").style.background = total
+    ? `conic-gradient(var(--coral) 0% ${highEnd}%, var(--yellow) ${highEnd}% ${mediumEnd}%, var(--mint) ${mediumEnd}% 100%)`
+    : "#30363b";
 
-    // Важность задач
-    const high = tasks.filter(
-        task => task.importance === "Высокая"
-    ).length;
+  const easy = tasks.filter(task => task.difficulty === "Лёгкая").length;
+  const mediumDifficulty = tasks.filter(task => task.difficulty === "Средняя").length;
+  const hard = tasks.filter(task => task.difficulty === "Сложная").length;
 
-    const medium = tasks.filter(
-        task => task.importance === "Средняя"
-    ).length;
+  $("difficultyEasy").textContent = easy;
+  $("difficultyMedium").textContent = mediumDifficulty;
+  $("difficultyHard").textContent = hard;
 
-    const low = tasks.filter(
-        task => task.importance === "Низкая"
-    ).length;
+  $("easyBar").style.width = (total ? easy / total * 100 : 0) + "%";
+  $("mediumBar").style.width = (total ? mediumDifficulty / total * 100 : 0) + "%";
+  $("hardBar").style.width = (total ? hard / total * 100 : 0) + "%";
 
-    document.getElementById("importanceHigh").textContent = high;
-    document.getElementById("importanceMedium").textContent = medium;
-    document.getElementById("importanceLow").textContent = low;
-    document.getElementById("importanceTotal").textContent = total;
+  const highPriority = tasks.filter(
+    task => task.importance === "Высокая" && !task.completed
+  ).length;
 
-    // Кольцевая диаграмма
-    const highPercent = total ? high / total * 100 : 0;
-    const mediumPercent = total ? medium / total * 100 : 0;
-    const lowPercent = total ? low / total * 100 : 0;
-
-    const importanceChart = document.getElementById("importanceChart");
-
-    importanceChart.style.background = total === 0
-        ? "#eeeeee"
-        : `conic-gradient(
-            #ef4444 0% ${highPercent}%,
-            #f59e0b ${highPercent}% ${highPercent + mediumPercent}%,
-            #22c55e ${highPercent + mediumPercent}% 100%
-        )`;
-
-    // Сложность задач
-    const easy = tasks.filter(
-        task => task.difficulty === "Лёгкая"
-    ).length;
-
-    const mediumDifficulty = tasks.filter(
-        task => task.difficulty === "Средняя"
-    ).length;
-
-    const hard = tasks.filter(
-        task => task.difficulty === "Сложная"
-    ).length;
-
-    document.getElementById("difficultyEasy").textContent = easy;
-    document.getElementById("difficultyMedium").textContent = mediumDifficulty;
-    document.getElementById("difficultyHard").textContent = hard;
-
-    // Длина цветных полос
-    document.getElementById("easyBar").style.width =
-        (total ? easy / total * 100 : 0) + "%";
-
-    document.getElementById("mediumBar").style.width =
-        (total ? mediumDifficulty / total * 100 : 0) + "%";
-
-    document.getElementById("hardBar").style.width =
-        (total ? hard / total * 100 : 0) + "%";
+  $("focusText").textContent = highPriority
+    ? `${highPriority} ${highPriority === 1 ? "задача с высокой важностью требует" : "задачи с высокой важностью требуют"} внимания.`
+    : "Отлично! Нет незавершённых задач высокой важности.";
 }
 
+function showView(view) {
+  const isStats = view === "stats";
 
+  $("tasksView").hidden = isStats;
+  $("statsView").hidden = !isStats;
 
-// Первоначальное отображение
+  $("pageTitle").textContent = isStats ? "Статистика" : "Мои задачи";
+  $("pageSubtitle").textContent = isStats
+    ? "Твои результаты и прогресс"
+    : "Планируй свой день и достигай целей";
+
+  $("tasksButton").classList.toggle("active", !isStats);
+  $("statsButton").classList.toggle("active", isStats);
+}
+
+$("tasksButton").addEventListener("click", () => showView("tasks"));
+$("statsButton").addEventListener("click", () => showView("stats"));
+
+document.querySelectorAll(".filter-button").forEach(button => {
+  button.addEventListener("click", () => {
+    currentFilter = button.dataset.filter;
+
+    document.querySelectorAll(".filter-button").forEach(item => {
+      item.classList.toggle("active", item === button);
+    });
+
+    renderTasks();
+  });
+});
 
 renderTasks();
-
-
-// Открытие и закрытие статистики
-
-const statsButton = document.getElementById("statsButton");
-const statsPanel = document.getElementById("statsPanel");
-
-statsButton.addEventListener("click", function() {
-
-    statsPanel.hidden = !statsPanel.hidden;
-
-    statsButton.classList.toggle("active", !statsPanel.hidden);
-
-});
