@@ -1,6 +1,4 @@
-// ==============================
 // 1. ОСНОВНЫЕ ПЕРЕМЕННЫЕ
-// ==============================
 
 const $ = id => document.getElementById(id);
 
@@ -45,18 +43,16 @@ let currentFilter = "all";
 let editingTaskIndex = null;
 
 
-// ==============================
+
 // 2. СОХРАНЕНИЕ ЗАДАЧ
-// ==============================
+
 
 function saveTasks() {
     localStorage.setItem("myTasks", JSON.stringify(tasks));
 }
 
 
-// ==============================
 // 3. НАЗВАНИЯ КАТЕГОРИЙ
-// ==============================
 
 const importanceNames = {
     high: "Высокая",
@@ -71,9 +67,7 @@ const difficultyNames = {
 };
 
 
-// ==============================
 // 4. ОТОБРАЖЕНИЕ ЗАДАЧ
-// ==============================
 
 function renderTasks() {
     const taskList = $("taskList");
@@ -180,9 +174,7 @@ function renderTasks() {
 }
 
 
-// ==============================
 // 5. ДОБАВЛЕНИЕ И РЕДАКТИРОВАНИЕ
-// ==============================
 
 $("taskForm").addEventListener("submit", function(event) {
     event.preventDefault();
@@ -215,9 +207,7 @@ $("taskForm").addEventListener("submit", function(event) {
 });
 
 
-// ==============================
 // 6. РЕДАКТИРОВАНИЕ ЗАДАЧИ
-// ==============================
 
 function editTask(index) {
     const task = tasks[index];
@@ -242,9 +232,7 @@ function editTask(index) {
 }
 
 
-// ==============================
 // 7. ОТМЕНА РЕДАКТИРОВАНИЯ
-// ==============================
 
 function cancelEdit() {
     editingTaskIndex = null;
@@ -260,9 +248,7 @@ function cancelEdit() {
 $("cancelEditBtn").addEventListener("click", cancelEdit);
 
 
-// ==============================
 // 8. ВЫПОЛНЕНИЕ ЗАДАЧИ
-// ==============================
 
 function toggleTask(index) {
     if (!tasks[index]) return;
@@ -274,9 +260,7 @@ function toggleTask(index) {
 }
 
 
-// ==============================
 // 9. УДАЛЕНИЕ ЗАДАЧИ
-// ==============================
 
 function deleteTask(index) {
     if (!confirm("Удалить эту задачу?")) return;
@@ -294,9 +278,7 @@ function deleteTask(index) {
 }
 
 
-// ==============================
 // 10. ФИЛЬТРЫ
-// ==============================
 
 document.querySelectorAll(".filter-button").forEach(button => {
     button.addEventListener("click", () => {
@@ -313,10 +295,8 @@ document.querySelectorAll(".filter-button").forEach(button => {
 });
 
 
-// ==============================
 // 11. СТАТИСТИКА
-// ==============================
-
+ 
 function updateStats() {
     const total = tasks.length;
 
@@ -419,9 +399,7 @@ function updateStats() {
 }
 
 
-// ==============================
 // 12. ПЕРЕКЛЮЧЕНИЕ СТРАНИЦ
-// ==============================
 
 function showView(view) {
     const isTasks = view === "tasks";
@@ -445,9 +423,7 @@ $("tasksButton").addEventListener("click", () => showView("tasks"));
 $("statsButton").addEventListener("click", () => showView("stats"));
 
 
-// ==============================
 // 13. ПЕРЕКЛЮЧЕНИЕ ТЕМЫ
-// ==============================
 
 function applyTheme(theme) {
     document.body.dataset.theme = theme;
@@ -484,9 +460,7 @@ $("themeToggle").addEventListener("click", () => {
 });
 
 
-// ==============================
 // 14. ТЕКУЩАЯ ДАТА
-// ==============================
 
 function updateDate() {
     const now = new Date();
@@ -501,9 +475,7 @@ function updateDate() {
 updateDate();
 
 
-// ==============================
 // 15. GIGACHAT — AI-ПОМОЩНИК
-// ==============================
 
 const aiButton = $("aiRecommendBtn");
 const aiResult = $("aiResult");
@@ -574,9 +546,7 @@ async function getAIRecommendations() {
 }
 
 
-// ==============================
 // 16. ЗАПУСК ПРИЛОЖЕНИЯ
-// ==============================
 
 renderTasks();
 showView("tasks");
